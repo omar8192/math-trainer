@@ -1,0 +1,407 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: #f4f7fb;
+  color: #1c3d5a;
+  margin: 0;
+  padding: 20px;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  color: #1565c0;
+}
+
+.intro {
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #44607a;
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid #d6e0ea;
+  border-radius: 12px;
+  padding: 28px 24px;
+  box-shadow: 0 4px 14px rgba(20, 60, 110, 0.08);
+  margin-top: 20px;
+  text-align: center;
+}
+
+.hidden { display: none; }
+
+.ops {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 14px;
+}
+
+.op {
+  font-size: 16px;
+  padding: 10px 24px;
+  border-radius: 10px;
+  background: #eef4fb;
+  color: #90a4ae;
+  border: 2px solid #b9cbe0;
+}
+.op:hover {
+  background: #dcecff;
+  color: #1565c0;
+}
+.op.on {
+  background: linear-gradient(#dceeff, #aad4ff);
+  border-color: #1976d2;
+  color: #1565c0;
+}
+
+.levels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 10px;
+}
+
+.level {
+  flex: 1 1 120px;
+  min-width: 110px;
+  font-size: 18px;
+  line-height: 1.25;
+  padding: 16px 10px;
+  background: linear-gradient(#dceeff, #aad4ff);
+  color: #1565c0;
+  border: 1px solid #8bbef0;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #7fb3e6;
+}
+.level:hover {
+  background: linear-gradient(#cde6ff, #93c7ff);
+  color: #0d47a1;
+}
+.level:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7fb3e6;
+}
+
+.pairgrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.pair {
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 2px solid #b9cbe0;
+  background: #eef4fb;
+  color: #90a4ae;
+  user-select: none;
+  transition: all 0.12s;
+}
+.pair.on {
+  background: linear-gradient(#dceeff, #aad4ff);
+  border-color: #1976d2;
+  color: #1565c0;
+}
+
+/* Oppgaver med negativt svar (f.eks. 2 − 3) vises med rødt */
+.pair.neg {
+  border-color: #f3b6b6;
+  background: #fdf1f1;
+  color: #c98a8a;
+}
+.pair.neg.on {
+  background: linear-gradient(#ffe2e2, #ffbcbc);
+  border-color: #e53935;
+  color: #c62828;
+}
+
+/* Overskrift over en gruppe med samme svar (= 7). Tvinger ny linje i flex-rutenettet. */
+.answerhead {
+  flex: 0 0 100%;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #607d8b;
+  cursor: pointer;
+  margin-top: 8px;
+  user-select: none;
+}
+.answerhead:hover { color: #1976d2; }
+
+.selectbtns {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.settings {
+  margin: 14px 0;
+  font-size: 16px;
+}
+
+.settings label { margin: 0 6px; }
+
+.settings input {
+  width: 64px;
+  padding: 6px;
+  font-size: 16px;
+  text-align: center;
+  border: 1px solid #b9cbe0;
+  border-radius: 6px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+button:hover { background: #1565c0; }
+
+button.big {
+  font-size: 20px;
+  padding: 12px 36px;
+  margin-top: 10px;
+}
+
+button.small {
+  font-size: 14px;
+  padding: 8px 20px;
+  background: #90a4ae;
+  margin-top: 18px;
+}
+button.small:hover { background: #78909c; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.timerwrap {
+  height: 8px;
+  background: #e3ebf3;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+#timerbar {
+  height: 100%;
+  width: 100%;
+  background: #43a047;
+  transition: width 0.1s linear, background 0.2s;
+}
+
+.question {
+  font-size: 52px;
+  font-weight: 700;
+  margin: 10px 0 20px;
+  letter-spacing: 2px;
+}
+
+.answerbox {
+  font-size: 40px;
+  width: 160px;
+  text-align: center;
+  padding: 8px;
+  border: 2px solid #b9cbe0;
+  border-radius: 10px;
+  outline: none;
+}
+.answerbox:focus { border-color: #1976d2; }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 320px;
+  margin: 20px auto 0;
+}
+.keypad.hidden { display: none; }
+
+#typedShow {
+  color: #1976d2;
+  min-width: 40px;
+  display: inline-block;
+}
+
+.key {
+  font-size: 28px;
+  padding: 18px 0;
+  background: linear-gradient(#eaf4ff, #c4e0fb);
+  color: #355a7a;
+  border: 1px solid #9cc4ec;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 #9cc4ec;
+}
+.key:hover { background: linear-gradient(#dcecff, #aad4ff); }
+.key:active { transform: translateY(2px); box-shadow: 0 1px 0 #9cc4ec; }
+
+/* Minusknappen (for negative svar i subtraksjon) */
+.key.negkey {
+  background: linear-gradient(#ffecec, #f7c6c6);
+  color: #a94442;
+  border-color: #e8a9a9;
+  box-shadow: 0 3px 0 #e8a9a9;
+}
+.key.negkey:hover { background: linear-gradient(#ffdede, #f3b0b0); }
+.key.negkey:active { box-shadow: 0 1px 0 #e8a9a9; }
+
+.settings select {
+  font-size: 16px;
+  padding: 6px;
+  border: 1px solid #b9cbe0;
+  border-radius: 6px;
+}
+
+.feedback {
+  height: 28px;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+.feedback.ok { color: #2e7d32; }
+.feedback.bad { color: #c62828; }
+
+.resultline {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.missedbox {
+  margin: 18px 0;
+}
+
+.missedlist {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.missedlist .item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffe2e2;
+  color: #c62828;
+  border: 1px solid #f3b6b6;
+  border-radius: 6px;
+  padding: 6px 8px 6px 10px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.missedlist .del {
+  cursor: pointer;
+  border: none;
+  background: #f3b6b6;
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 700;
+}
+.missedlist .del:hover { background: #c62828; }
+
+button#practiceBtn {
+  background: #ef6c00;
+  margin-right: 8px;
+}
+button#practiceBtn:hover { background: #e65100; }
+
+/* Ark-modus-knappen når den er slått på */
+button.small.on { background: #ef6c00; }
+button.small.on:hover { background: #e65100; }
+
+/* Overskrift som hint når ark-modus er på */
+#levelHeading.hint { color: #ef6c00; }
+
+/* Oppgaveark */
+.sheetcontrols {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 8px 0 18px;
+  font-size: 16px;
+}
+.sheetcontrols input {
+  width: 64px;
+  padding: 6px;
+  font-size: 16px;
+  text-align: center;
+  border: 1px solid #b9cbe0;
+  border-radius: 6px;
+}
+
+.sheetlist {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 16px auto;
+  padding: 0;
+  text-align: left;
+  font-size: 24px;
+  font-weight: 600;
+  color: #1c3d5a;
+}
+.sheetrow {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.rownum {
+  flex: none;
+  width: 26px;
+  text-align: right;
+  color: #90a4ae;
+}
+.cell { min-width: 82px; }
+
+/* Trangere på små skjermer */
+@media (max-width: 480px) {
+  .sheetrow { gap: 16px; }
+  .cell { min-width: 64px; }
+}
+
+/* Utskrift: vis bare selve oppgavelista, uten skjerm-markeringer */
+@media print {
+  body { background: #fff; color: #000; padding: 0; }
+  .noprint, button { display: none !important; }
+  .page { max-width: none; }
+  .panel {
+    box-shadow: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sheetlist { font-size: 22px; }
+}

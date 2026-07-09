@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+  <h1 id="title">Math Trainer - Addisjon</h1>
+  <p class="intro">
+    Tren hoderegning. Verktøyet hjelper deg å huske regnefakta ved å
+    øve på dem du er treg på eller svarer feil. Svar så raskt du kan!
+  </p>
+
+  <div id="trainer">
+
+    <!-- Startskjerm -->
+    <div id="start" class="panel">
+
+      <div class="ops">
+        <button class="op" data-op="add">Addisjon +</button>
+        <button class="op" data-op="sub">Subtraksjon &minus;</button>
+        <button class="op" data-op="mul">Ganging &times;</button>
+      </div>
+
+      <h2 id="levelHeading">Velg nivå</h2>
+
+      <div class="levels" id="levels"></div>
+
+      <div class="settings">
+        <label>Tid per spørsmål (sek)
+          <input type="number" id="limit" value="4" min="2" max="30">
+        </label>
+      </div>
+
+      <div class="settings">
+        <label>Øv i (minutter)
+          <input type="number" id="sessionMin" value="1" min="1" max="60">
+        </label>
+      </div>
+
+      <div class="settings">
+        <button id="modeBtn" class="small">Inntasting: Knapper</button>
+      </div>
+
+      <div class="settings">
+        <button id="worksheetBtn" class="small">📝 Lag oppgaveark til boka</button>
+      </div>
+
+    </div>
+
+    <!-- Velg oppgaver-skjerm -->
+    <div id="select" class="panel hidden">
+      <h2 id="selectTitle">Velg oppgaver</h2>
+      <p class="intro">Klikk for å ta bort de som er for lette. De blå beholdes.</p>
+
+      <div class="selectbtns">
+        <button id="allBtn" class="small">Velg alle</button>
+        <button id="noneBtn" class="small">Fjern alle</button>
+        <button id="easyBtn" class="small">Fjern enkle</button>
+        <button id="prevBtn" class="small hidden">Fjern nivået under</button>
+        <button id="groupBtn" class="small">Grupper etter svar</button>
+      </div>
+
+      <div id="pairGrid" class="pairgrid"></div>
+
+      <div class="selectbtns">
+        <button id="playSelectedBtn" class="big">Start (<span id="selCount">0</span>)</button>
+        <button id="makeSheetBtn" class="big hidden">📝 Lag ark</button>
+        <button id="backBtn" class="small">Tilbake</button>
+      </div>
+    </div>
+
+    <!-- Spilleskjerm -->
+    <div id="play" class="panel hidden">
+      <div class="topbar">
+        <div class="score">Riktig: <span id="correct">0</span></div>
+        <div class="score">Feil: <span id="wrong">0</span></div>
+        <div class="score">Tid igjen: <span id="sessionLeft">0:00</span></div>
+      </div>
+
+      <div class="timerwrap">
+        <div id="timerbar"></div>
+      </div>
+
+      <div class="question">
+        <span id="equation">0 + 0 =</span>
+        <span id="typedShow"></span>
+      </div>
+
+      <input type="text" id="answer" class="answerbox" inputmode="numeric"
+             autocomplete="off" placeholder="?">
+
+      <div id="feedback" class="feedback">&nbsp;</div>
+
+      <div id="keypad" class="keypad">
+        <button class="key" data-k="7">7</button>
+        <button class="key" data-k="8">8</button>
+        <button class="key" data-k="9">9</button>
+        <button class="key" data-k="4">4</button>
+        <button class="key" data-k="5">5</button>
+        <button class="key" data-k="6">6</button>
+        <button class="key" data-k="1">1</button>
+        <button class="key" data-k="2">2</button>
+        <button class="key" data-k="3">3</button>
+        <button class="key" data-k="back">←</button>
+        <button class="key" data-k="0">0</button>
+        <button class="key negkey" data-k="neg">−</button>
+      </div>
+
+      <button id="stopBtn" class="small">Stopp</button>
+    </div>
+
+    <!-- Resultatskjerm -->
+    <div id="result" class="panel hidden">
+      <h2>Ferdig!</h2>
+      <p class="resultline">Riktige: <span id="rCorrect">0</span></p>
+      <p class="resultline">Feil: <span id="rWrong">0</span></p>
+      <p class="resultline">Snittid: <span id="rAvg">0</span> sek</p>
+
+      <div id="missedBox" class="missedbox hidden">
+        <p class="resultline">Disse bommet du på:</p>
+        <div id="missedList" class="missedlist"></div>
+      </div>
+
+      <button id="practiceBtn" class="big hidden">Øv på feilene</button>
+      <button id="againBtn" class="big">Prøv igjen</button>
+      <button id="homeBtn" class="small">Hjem</button>
+      <button id="clearBtn" class="small hidden">Slett feilene</button>
+    </div>
+
+    <!-- Oppgaveark-skjerm (skriv av i boka) -->
+    <div id="sheet" class="panel hidden">
+      <h2 id="sheetTitle">Oppgaveark</h2>
+      <p class="intro noprint">Skriv av oppgavene i boka di og regn dem ut der.
+        Trykk «Nytt ark» for nye oppgaver.</p>
+
+      <div class="sheetcontrols noprint">
+        <label>Antall oppgaver
+          <input type="number" id="sheetCount" value="12" min="4" max="40">
+        </label>
+        <button id="newSheetBtn" class="small">Nytt ark</button>
+        <button id="printSheetBtn" class="small">Skriv ut</button>
+      </div>
+
+      <div id="sheetList" class="sheetlist"></div>
+
+      <div class="selectbtns noprint">
+        <button id="sheetBackBtn" class="small">Tilbake</button>
+        <button id="sheetHomeBtn" class="small">Hjem</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
